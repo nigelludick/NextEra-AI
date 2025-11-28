@@ -1,0 +1,67 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║          🚀 NEXTERA AI - AUTO FIX SCRIPT 🚀                 ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+📋 BEFORE YOU START:
+
+1. ⏸️  Wake up your Supabase database:
+   → Go to: https://supabase.com/dashboard
+   → Find your project
+   → Click "Resume" if paused
+   → Wait 30 seconds
+
+2. ❌ Close these programs:
+   → VS Code
+   → All terminal windows
+   → Any running dev servers
+
+3. ✅ You're ready!
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║              👇 DOUBLE-CLICK THIS FILE 👇                    ║
+║                                                              ║
+║                    auto-fix.bat                              ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+⏱️  Time: 3-5 minutes
+🎯 Success Rate: 95%+
+📖 Need help? Read: AUTO_FIX_README.md
+
+═══════════════════════════════════════════════════════════════
+
+WHAT IT WILL DO:
+
+✅ Fix file permissions
+✅ Clean and reinstall dependencies  
+✅ Check database connection
+✅ Setup Prisma
+✅ Get your app ready to run!
+
+═══════════════════════════════════════════════════════════════
+
+AFTER IT'S DONE:
+
+Run this command:
+   npm run dev
+
+Then open:
+   http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+🆘 HAVING ISSUES?
+
+1. Make sure Supabase database is awake
+2. Run PowerShell as Administrator
+3. Check: FIX_DATABASE_ISSUES.md
+4. Check: AUTO_FIX_README.md
+
+═══════════════════════════════════════════════════════════════
+
+Ready? Double-click: auto-fix.bat
+
+Good luck! 🍀

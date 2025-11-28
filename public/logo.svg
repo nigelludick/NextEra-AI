@@ -1,0 +1,19 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 3D Stairs Effect -->
+  <defs>
+    <linearGradient id="stairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Stairs -->
+  <rect x="5" y="30" width="8" height="5" fill="url(#stairGradient)" rx="1"/>
+  <rect x="10" y="25" width="8" height="10" fill="url(#stairGradient)" rx="1"/>
+  <rect x="15" y="20" width="8" height="15" fill="url(#stairGradient)" rx="1"/>
+  <rect x="20" y="15" width="8" height="20" fill="url(#stairGradient)" rx="1"/>
+  
+  <!-- Arrow -->
+  <path d="M30 12 L35 7 L40 12 M35 7 L35 20" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

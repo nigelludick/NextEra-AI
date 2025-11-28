@@ -1,0 +1,259 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String?
+  name          String?
+  image         String?
+  profilePicture String?
+  phone         String?
+  location      String?
+  careerGoals   String?
+  resetToken    String?
+  resetTokenExpiry DateTime?
+  
+  // Notification preferences
+  notificationsEnabled Boolean @default(true)
+  emailNotifications   Boolean @default(true)
+  pushNotifications    Boolean @default(true)
+  notificationFrequency String @default("instant") // "instant" or "daily"
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  profile       Profile?
+  resumes       Resume[]
+  applications  Application[]
+  savedJobs     SavedJob[]
+  savedInternships SavedInternship[]
+  savedScholarships SavedScholarship[]
+  pushSubscriptions PushSubscription[]
+  notifications Notification[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  education       Json?
+  skills          String?
+  experience      Json?
+  cvUrl           String?
+  academicLevel   String?
+  fieldOfStudy    String?
+  grades          String?
+  familyIncome    String?
+  studyMode       String?
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Resume {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  content     Json
+  templateId  String   @default("modern")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Job {
+  id              String   @id @default(cuid())
+  title           String
+  company         String
+  location        String
+  description     String
+  requirements    String?
+  salary          String?
+  jobType         String
+  applyUrl        String
+  source          String
+  createdAt       DateTime @default(now())
+  
+  savedBy SavedJob[]
+}
+
+model SavedJob {
+  id        String   @id @default(cuid())
+  userId    String
+  jobId     String
+  title     String
+  company   String
+  location  String?
+  matchScore Float?
+  matchReason String?
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, jobId])
+  @@index([userId])
+  @@index([jobId])
+}
+
+model Internship {
+  id              String   @id @default(cuid())
+  title           String
+  company         String
+  location        String
+  description     String
+  requirements    String?
+  deadline        DateTime?
+  duration        String?
+  stipend         String?
+  applyUrl        String
+  createdAt       DateTime @default(now())
+  
+  savedBy SavedInternship[]
+}
+
+model SavedInternship {
+  id            String   @id @default(cuid())
+  userId        String
+  internshipId  String
+  title         String
+  company       String
+  location      String?
+  matchScore    Float?
+  matchReason   String?
+  createdAt     DateTime @default(now())
+  
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  internship Internship @relation(fields: [internshipId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, internshipId])
+  @@index([userId])
+  @@index([internshipId])
+}
+
+model Scholarship {
+  id              String   @id @default(cuid())
+  title           String
+  provider        String
+  amount          String
+  country         String
+  location        String?
+  description     String
+  eligibility     String?
+  deadline        DateTime?
+  fieldOfStudy    String?
+  academicLevel   String?
+  applyUrl        String
+  createdAt       DateTime @default(now())
+  
+  savedBy SavedScholarship[]
+}
+
+model SavedScholarship {
+  id             String   @id @default(cuid())
+  userId         String
+  scholarshipId  String
+  title          String
+  provider       String
+  amount         String?
+  matchScore     Float?
+  matchReason    String?
+  createdAt      DateTime @default(now())
+  
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  scholarship Scholarship @relation(fields: [scholarshipId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, scholarshipId])
+  @@index([userId])
+  @@index([scholarshipId])
+}
+
+model Application {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String
+  title       String
+  content     String
+  targetId    String?
+  jobTitle    String?
+  company     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, endpoint])
+  @@index([userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // "job_match", "internship_match", "scholarship_match"
+  title     String
+  message   String
+  data      Json?    // Additional data like job details
+  read      Boolean  @default(false)
+  sent      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
